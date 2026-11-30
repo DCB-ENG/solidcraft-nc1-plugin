@@ -1,0 +1,25 @@
+{
+  "entry": "import-nc1",
+  "params": {
+    "file": "import-pfc-sharp.nc1"
+  },
+  "grants": {
+    "folders": [
+      {
+        "name": "drawings",
+        "from": "drawings",
+        "read": true,
+        "write": false
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "family": "PFC",
+        "holes": 3,
+        "length_mm": 350
+      }
+    }
+  }
+}

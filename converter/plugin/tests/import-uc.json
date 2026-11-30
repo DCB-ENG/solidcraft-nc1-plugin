@@ -1,0 +1,6 @@
+{
+  "entry": "import-nc1",
+  "params": {"file": "import-uc.nc1", "skip_si": true, "skip_layout_marking": true},
+  "grants": {"folders": [{"name":"drawings","from":"drawings","read":true,"write":false}]},
+  "expect": {"reply": {"result":{"family":"UC","length_mm":550,"holes":3,"skipped_si_count":1,"skipped_layout_marking_count":2}}}
+}

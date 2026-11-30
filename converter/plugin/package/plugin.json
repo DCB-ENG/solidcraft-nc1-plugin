@@ -1,0 +1,735 @@
+{
+  "id": "solidcraft-dstv",
+  "name": "Steel NC1 Converter",
+  "version": "0.3.8",
+  "description": "Import supported NC1 as editable members or plates, or convert the selected SolidCraft part, STEP and DXF files to NC1.",
+  "capabilities": [
+    "commands@0.2",
+    "forms@0.1"
+  ],
+  "runtime": {
+    "module": "converter.wasm",
+    "commands": [
+      "selection.get",
+      "component.list",
+      "document.revision",
+      "plugin.grants",
+      "file.export_step",
+      "document.inspect",
+      "component.create",
+      "component.activate",
+      "component.metadata.set",
+      "parameters.change",
+      "sketch.create",
+      "sketch.line",
+      "sketch.arc.center_point",
+      "sketch.circle.center",
+      "sketch.finish",
+      "solid.extrude",
+      "material.assign",
+      "inspect.measure",
+      "model.faces"
+    ],
+    "entries": [
+      {
+        "name": "nc1",
+        "effect": "edit",
+        "job": true,
+        "slots": [
+          {
+            "kind": "menu",
+            "name": "NC1 Tools"
+          },
+          {
+            "kind": "ribbon",
+            "name": "NC1 Tools"
+          },
+          {
+            "kind": "ribbon",
+            "name": "Weldments"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-icon": "icons/nc1.svg",
+          "properties": {
+            "action": {
+              "type": "string",
+              "title": "Task",
+              "default": "import-nc1",
+              "oneOf": [
+                {
+                  "const": "import-nc1",
+                  "title": "Import NC1 Part",
+                  "x-solidcraft-icon": "icons/import-nc1.svg"
+                },
+                {
+                  "const": "review-selection",
+                  "title": "Review Selected Part",
+                  "x-solidcraft-icon": "icons/review-selection.svg"
+                },
+                {
+                  "const": "export-selection",
+                  "title": "Export Part to NC1",
+                  "x-solidcraft-icon": "icons/export-selection.svg"
+                },
+                {
+                  "const": "review-step",
+                  "title": "Review STEP File",
+                  "x-solidcraft-icon": "icons/review-step.svg"
+                },
+                {
+                  "const": "export-step",
+                  "title": "Export STEP to NC1",
+                  "x-solidcraft-icon": "icons/export-step.svg"
+                },
+                {
+                  "const": "review-dxf",
+                  "title": "Review DXF Plate",
+                  "x-solidcraft-icon": "icons/review-dxf.svg"
+                },
+                {
+                  "const": "export-dxf",
+                  "title": "Export DXF to NC1",
+                  "x-solidcraft-icon": "icons/export-dxf.svg"
+                }
+              ]
+            },
+            "file": {
+              "type": "string",
+              "title": "Input filename",
+              "description": "NC1, STEP or DXF filename relative to your approved drawings folder.",
+              "minLength": 1,
+              "maxLength": 240,
+              "x-solidcraft-visible-when": {
+                "field": "action",
+                "in": [
+                  "import-nc1",
+                  "review-step",
+                  "export-step",
+                  "review-dxf",
+                  "export-dxf"
+                ]
+              }
+            },
+            "skip_si": {
+              "type": "boolean",
+              "title": "Skip SI text marking",
+              "description": "Import the part without the NC1 text marking. Cuts and holes are still checked.",
+              "default": false,
+              "x-solidcraft-visible-when": {
+                "field": "action",
+                "in": ["import-nc1"]
+              }
+            },
+            "skip_layout_marking": {
+              "type": "boolean",
+              "title": "Skip KO/PU layout marking",
+              "description": "Omit punch and powder layout marks from the model and retain the records with the part.",
+              "default": false,
+              "x-solidcraft-visible-when": {
+                "field": "action",
+                "in": ["import-nc1"]
+              }
+            },
+            "job_number": {
+              "type": "string",
+              "title": "Job number",
+              "description": "Optional. Saved in the NC1 header.",
+              "maxLength": 70,
+              "x-solidcraft-visible-when": {
+                "field": "action",
+                "in": [
+                  "export-selection",
+                  "export-step",
+                  "export-dxf"
+                ]
+              }
+            },
+            "part_mark": {
+              "type": "string",
+              "title": "Part mark / NC1 filename",
+              "minLength": 1,
+              "maxLength": 80,
+              "x-solidcraft-visible-when": {
+                "field": "action",
+                "in": [
+                  "export-selection",
+                  "export-step",
+                  "export-dxf"
+                ]
+              }
+            },
+            "grade": {
+              "type": "string",
+              "title": "Steel grade",
+              "minLength": 1,
+              "maxLength": 80,
+              "x-solidcraft-visible-when": {
+                "field": "action",
+                "in": [
+                  "export-selection",
+                  "export-step",
+                  "export-dxf"
+                ]
+              }
+            },
+            "quantity": {
+              "type": "integer",
+              "title": "Quantity",
+              "minimum": 1,
+              "maximum": 9999,
+              "default": 1,
+              "x-solidcraft-visible-when": {
+                "field": "action",
+                "in": [
+                  "export-selection",
+                  "export-step",
+                  "export-dxf"
+                ]
+              }
+            },
+            "mode": {
+              "type": "string",
+              "title": "NC1 format",
+              "default": "strict",
+              "oneOf": [
+                {
+                  "const": "strict",
+                  "title": "Strict DSTV"
+                },
+                {
+                  "const": "procam",
+                  "title": "ProCAM contours"
+                },
+                {
+                  "const": "procam_tube_header",
+                  "title": "ProCAM tube header angles (preview)",
+                  "x-solidcraft-when": {
+                    "field": "action",
+                    "in": [
+                      "export-selection",
+                      "export-step"
+                    ]
+                  }
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "action",
+                "in": [
+                  "export-selection",
+                  "export-step",
+                  "export-dxf"
+                ]
+              }
+            },
+            "orientation_confirmed": {
+              "type": "boolean",
+              "title": "I reviewed the part, origin and face directions",
+              "default": false,
+              "x-solidcraft-visible-when": {
+                "field": "action",
+                "in": [
+                  "export-selection",
+                  "export-step",
+                  "export-dxf"
+                ]
+              }
+            },
+            "part": {
+              "type": "integer",
+              "title": "Part in file (0 = list)",
+              "minimum": 0,
+              "maximum": 16,
+              "default": 0,
+              "x-solidcraft-visible-when": {
+                "field": "action",
+                "in": [
+                  "review-step",
+                  "export-step",
+                  "review-dxf",
+                  "export-dxf"
+                ]
+              }
+            },
+            "units": {
+              "type": "string",
+              "title": "Drawing units",
+              "enum": [
+                "mm",
+                "inch"
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "action",
+                "in": [
+                  "review-dxf",
+                  "export-dxf"
+                ]
+              }
+            },
+            "cutting_layers": {
+              "type": "string",
+              "title": "Cutting layers",
+              "x-solidcraft-visible-when": {
+                "field": "action",
+                "in": [
+                  "review-dxf",
+                  "export-dxf"
+                ]
+              },
+              "description": "Exact cutting-layer name, or a JSON list of exact names such as [\"CUT\",\"HOLES\"]."
+            },
+            "thickness_mm": {
+              "type": "number",
+              "title": "Plate thickness (mm)",
+              "exclusiveMinimum": 0,
+              "x-solidcraft-visible-when": {
+                "field": "action",
+                "in": [
+                  "review-dxf",
+                  "export-dxf"
+                ]
+              }
+            }
+          },
+          "required": [
+            "action",
+            "file",
+            "part_mark",
+            "grade",
+            "quantity",
+            "mode",
+            "orientation_confirmed",
+            "units",
+            "cutting_layers",
+            "thickness_mm"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "import-nc1",
+        "effect": "edit",
+        "job": true,
+        "slots": [
+          {
+            "kind": "menu",
+            "name": "Import NC1 as Part"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "title": "NC1 filename",
+              "description": "Use Browse NC1 to choose a file, or enter a filename relative to the approved drawings folder.",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "skip_si": {
+              "type": "boolean",
+              "title": "Skip SI text marking",
+              "description": "Import the part without the NC1 text marking. Cuts and holes are still checked.",
+              "default": false
+            },
+            "skip_layout_marking": {
+              "type": "boolean",
+              "title": "Skip KO/PU layout marking",
+              "description": "Omit punch and powder layout marks from the model and retain the records with the part.",
+              "default": false
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "additionalProperties": true,
+          "x-solidcraft-icon": "icons/import-nc1.svg"
+        }
+      },
+      {
+        "name": "review-selection",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "menu",
+            "name": "Review Selected Part"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "x-solidcraft-icon": "icons/review-selection.svg"
+        }
+      },
+      {
+        "name": "export-selection",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "menu",
+            "name": "Export Selected Part to NC1"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "job_number": {
+              "type": "string",
+              "title": "Job number",
+              "description": "Optional. Saved in the NC1 header.",
+              "maxLength": 70
+            },
+            "part_mark": {
+              "type": "string",
+              "title": "Part mark and NC1 filename",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "grade": {
+              "type": "string",
+              "title": "Steel grade",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "quantity": {
+              "type": "integer",
+              "title": "Quantity",
+              "minimum": 1,
+              "maximum": 9999,
+              "default": 1
+            },
+            "mode": {
+              "type": "string",
+              "title": "NC1 format",
+              "default": "strict",
+              "oneOf": [
+                {
+                  "const": "strict",
+                  "title": "Strict DSTV"
+                },
+                {
+                  "const": "procam",
+                  "title": "ProCAM contours"
+                },
+                {
+                  "const": "procam_tube_header",
+                  "title": "ProCAM tube header angles (preview)"
+                }
+              ]
+            },
+            "orientation_confirmed": {
+              "type": "boolean",
+              "title": "I reviewed the selected part, origin and faces",
+              "default": false
+            }
+          },
+          "required": [
+            "part_mark",
+            "grade",
+            "quantity",
+            "mode",
+            "orientation_confirmed"
+          ],
+          "additionalProperties": false,
+          "x-solidcraft-icon": "icons/export-selection.svg"
+        }
+      },
+      {
+        "name": "review-step",
+        "effect": "read",
+        "slots": [
+          {
+            "kind": "menu",
+            "name": "Review STEP File"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "title": "STEP filename",
+              "description": "Filename inside the drawings folder, for example part.step."
+            },
+            "part": {
+              "type": "integer",
+              "title": "Part in file (0 = list)",
+              "minimum": 0,
+              "maximum": 16,
+              "default": 0
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "additionalProperties": false,
+          "x-solidcraft-icon": "icons/review-step.svg"
+        }
+      },
+      {
+        "name": "export-step",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "menu",
+            "name": "Export STEP File"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "title": "STEP filename",
+              "description": "Filename inside the drawings folder, for example part.step."
+            },
+            "part": {
+              "type": "integer",
+              "title": "Part in file (0 = list)",
+              "minimum": 0,
+              "maximum": 16,
+              "default": 0
+            },
+            "job_number": {
+              "type": "string",
+              "title": "Job number",
+              "description": "Optional. Saved in the NC1 header.",
+              "maxLength": 70
+            },
+            "part_mark": {
+              "type": "string",
+              "title": "Part mark and NC1 filename",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "grade": {
+              "type": "string",
+              "title": "Steel grade",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "quantity": {
+              "type": "integer",
+              "title": "Quantity",
+              "minimum": 1,
+              "maximum": 9999,
+              "default": 1
+            },
+            "mode": {
+              "type": "string",
+              "title": "NC1 format",
+              "default": "strict",
+              "oneOf": [
+                {
+                  "const": "strict",
+                  "title": "Strict DSTV"
+                },
+                {
+                  "const": "procam",
+                  "title": "ProCAM contours"
+                },
+                {
+                  "const": "procam_tube_header",
+                  "title": "ProCAM tube header angles (preview)"
+                }
+              ]
+            },
+            "orientation_confirmed": {
+              "type": "boolean",
+              "title": "I have checked the part, origin and face directions",
+              "default": false
+            }
+          },
+          "required": [
+            "file",
+            "part_mark",
+            "grade",
+            "quantity",
+            "mode",
+            "orientation_confirmed"
+          ],
+          "additionalProperties": false,
+          "x-solidcraft-icon": "icons/export-step.svg"
+        }
+      },
+      {
+        "name": "review-dxf",
+        "effect": "read",
+        "slots": [
+          {
+            "kind": "menu",
+            "name": "Review DXF File"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "title": "DXF filename",
+              "description": "Filename inside the drawings folder, for example part.dxf."
+            },
+            "units": {
+              "type": "string",
+              "title": "Drawing units",
+              "enum": [
+                "mm",
+                "inch"
+              ]
+            },
+            "cutting_layers": {
+              "type": "string",
+              "title": "Cutting layer (or JSON list of exact layer names)"
+            },
+            "thickness_mm": {
+              "type": "number",
+              "title": "Plate thickness (mm)",
+              "exclusiveMinimum": 0
+            },
+            "part": {
+              "type": "integer",
+              "title": "Part in file (0 = list)",
+              "minimum": 0,
+              "maximum": 16,
+              "default": 0
+            }
+          },
+          "required": [
+            "file",
+            "units",
+            "cutting_layers",
+            "thickness_mm"
+          ],
+          "additionalProperties": false,
+          "x-solidcraft-icon": "icons/review-dxf.svg"
+        }
+      },
+      {
+        "name": "export-dxf",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "menu",
+            "name": "Export DXF File"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "title": "DXF filename",
+              "description": "Filename inside the drawings folder, for example part.dxf."
+            },
+            "units": {
+              "type": "string",
+              "title": "Drawing units",
+              "enum": [
+                "mm",
+                "inch"
+              ]
+            },
+            "cutting_layers": {
+              "type": "string",
+              "title": "Cutting layer (or JSON list of exact layer names)"
+            },
+            "thickness_mm": {
+              "type": "number",
+              "title": "Plate thickness (mm)",
+              "exclusiveMinimum": 0
+            },
+            "part": {
+              "type": "integer",
+              "title": "Part in file (0 = list)",
+              "minimum": 0,
+              "maximum": 16,
+              "default": 0
+            },
+            "job_number": {
+              "type": "string",
+              "title": "Job number",
+              "description": "Optional. Saved in the NC1 header.",
+              "maxLength": 70
+            },
+            "part_mark": {
+              "type": "string",
+              "title": "Part mark and NC1 filename",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "grade": {
+              "type": "string",
+              "title": "Steel grade",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "quantity": {
+              "type": "integer",
+              "title": "Quantity",
+              "minimum": 1,
+              "maximum": 9999,
+              "default": 1
+            },
+            "mode": {
+              "type": "string",
+              "title": "NC1 format",
+              "enum": [
+                "strict",
+                "procam"
+              ],
+              "default": "strict"
+            },
+            "orientation_confirmed": {
+              "type": "boolean",
+              "title": "I have checked the part, origin and face directions",
+              "default": false
+            }
+          },
+          "required": [
+            "file",
+            "units",
+            "cutting_layers",
+            "thickness_mm",
+            "part_mark",
+            "grade",
+            "quantity",
+            "mode",
+            "orientation_confirmed"
+          ],
+          "additionalProperties": false,
+          "x-solidcraft-icon": "icons/export-dxf.svg"
+        }
+      }
+    ],
+    "permissions": {
+      "files": [
+        {
+          "name": "drawings",
+          "read": true
+        },
+        {
+          "name": "nc1",
+          "write": true,
+          "read": false
+        },
+        {
+          "name": "step-cache",
+          "read": true,
+          "write": true
+        }
+      ],
+      "command_groups": [
+        "file",
+        "plugin"
+      ]
+    },
+    "limits": {
+      "fuel": 100000000000,
+      "memory_mib": 128,
+      "deadline_ms": 30000,
+      "stack_kib": 1024
+    }
+  }
+}

@@ -1,0 +1,44 @@
+[package]
+name = "step-dstv-core"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[workspace]
+resolver = "3"
+
+[features]
+default = ["browser"]
+browser = ["dep:wasm-bindgen"]
+
+[dependencies]
+solidcraft-kernel = { path = "../../native/solidcraft/crates/kernel" }
+solidcraft-geom = { path = "../../native/solidcraft/crates/geom" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+wasm-bindgen = { version = "=0.2.129", optional = true }
+
+[patch.crates-io]
+truck-geometry = { path = "../../native/solidcraft/vendor/truck-geometry" }
+truck-shapeops = { path = "../../native/solidcraft/vendor/truck-shapeops" }
+truck-stepio = { path = "../../native/solidcraft/vendor/truck-stepio" }
+truck-meshalgo = { path = "../../native/solidcraft/vendor/truck-meshalgo" }
+matext4cgmath = { path = "../../native/solidcraft/vendor/matext4cgmath" }
+
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 2
+[profile.ci]
+inherits = "dev"
+debug = "line-tables-only"
+debug-assertions = false
+overflow-checks = true
+incremental = false
+codegen-units = 8
+[profile.ci.package."*"]
+opt-level = 2
+debug = false

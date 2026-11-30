@@ -1,0 +1,28 @@
+{
+  "entry": "review-dxf",
+  "params": {
+    "file": "plate_unicode_notes.dxf",
+    "units": "mm",
+    "cutting_layers": "[\"CUT\",\"NOTES\"]",
+    "thickness_mm": 8
+  },
+  "grants": {
+    "folders": [
+      {
+        "name": "drawings",
+        "from": "drawings",
+        "read": true,
+        "write": false
+      },
+      {
+        "name": "nc1",
+        "read": false,
+        "write": true
+      }
+    ]
+  },
+  "expect": {
+    "error": "unsupported",
+    "message": "Unsupported"
+  }
+}

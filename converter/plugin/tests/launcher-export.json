@@ -1,0 +1,40 @@
+{
+  "entry": "nc1",
+  "params": {
+    "file": "plate_cutout.dxf",
+    "units": "mm",
+    "cutting_layers": "CUT",
+    "thickness_mm": 8,
+    "quantity": 1,
+    "grade": "TEST_ONLY",
+    "mode": "procam",
+    "orientation_confirmed": true,
+    "part_mark": "PL-01",
+    "action": "export-dxf"
+  },
+  "grants": {
+    "folders": [
+      {
+        "name": "drawings",
+        "from": "drawings",
+        "read": true,
+        "write": false
+      },
+      {
+        "name": "nc1",
+        "read": false,
+        "write": true
+      }
+    ]
+  },
+  "expect": {
+    "files": [
+      "nc1/PL-01.nc1"
+    ],
+    "reply": {
+      "result": {
+        "output": "PL-01.nc1"
+      }
+    }
+  }
+}

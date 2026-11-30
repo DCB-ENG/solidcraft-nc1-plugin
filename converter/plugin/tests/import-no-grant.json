@@ -1,0 +1,10 @@
+{
+  "entry": "import-nc1",
+  "params": {
+    "file": "import-rhs.nc1"
+  },
+  "grants": {},
+  "expect": {
+    "error": "permission_denied"
+  }
+}

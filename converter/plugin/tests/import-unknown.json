@@ -1,0 +1,19 @@
+{
+  "entry": "import-nc1",
+  "params": {
+    "file": "refuse-unknown.nc1"
+  },
+  "grants": {
+    "folders": [
+      {
+        "name": "drawings",
+        "from": "drawings",
+        "read": true,
+        "write": false
+      }
+    ]
+  },
+  "expect": {
+    "error": "unsupported"
+  }
+}

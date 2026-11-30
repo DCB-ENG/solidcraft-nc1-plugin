@@ -1,0 +1,33 @@
+{
+  "entry": "export-dxf",
+  "params": {
+    "file": "plate_two_parts.dxf",
+    "units": "mm",
+    "cutting_layers": "CUT",
+    "thickness_mm": 8,
+    "quantity": 1,
+    "grade": "TEST_ONLY",
+    "mode": "strict",
+    "orientation_confirmed": true,
+    "part_mark": "REJECT"
+  },
+  "grants": {
+    "folders": [
+      {
+        "name": "drawings",
+        "from": "drawings",
+        "read": true,
+        "write": false
+      },
+      {
+        "name": "nc1",
+        "read": false,
+        "write": true
+      }
+    ]
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "part number"
+  }
+}

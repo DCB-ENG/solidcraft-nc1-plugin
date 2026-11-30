@@ -1,0 +1,31 @@
+{
+  "entry": "review-dxf",
+  "params": {
+    "file": "plate_cutout.dxf",
+    "units": "mm",
+    "cutting_layers": "CUT",
+    "thickness_mm": 8
+  },
+  "grants": {
+    "folders": [
+      {
+        "name": "drawings",
+        "from": "drawings",
+        "read": true,
+        "write": false
+      },
+      {
+        "name": "nc1",
+        "read": false,
+        "write": true
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "part": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "entry": "review-selection",
+  "expect": {"error": "invalid_input", "message": "Select one body"}
+}

@@ -1,0 +1,18 @@
+{
+  "entry": "export-step",
+  "params": {
+    "file": "plate_cutout.step",
+    "part_mark": "STEP-PL",
+    "grade": "TEST_ONLY",
+    "quantity": 1,
+    "mode": "strict",
+    "orientation_confirmed": true
+  },
+  "grants": {
+    "folders": [
+      {"name":"drawings","from":"drawings","read":true,"write":false},
+      {"name":"nc1","read":false,"write":true}
+    ]
+  },
+  "expect": {"reply":{"result":{"output":"STEP-PL.nc1"}},"files":["nc1/STEP-PL.nc1"]}
+}

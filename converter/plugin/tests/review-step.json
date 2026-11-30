@@ -1,0 +1,28 @@
+{
+  "entry": "review-step",
+  "params": {
+    "file": "drilled_rhs.step"
+  },
+  "grants": {
+    "folders": [
+      {
+        "name": "drawings",
+        "from": "drawings",
+        "read": true,
+        "write": false
+      },
+      {
+        "name": "nc1",
+        "read": false,
+        "write": true
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "part": 1
+      }
+    }
+  }
+}

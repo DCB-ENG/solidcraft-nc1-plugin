@@ -1,0 +1,29 @@
+ST
+** analytic user-dimensioned angle; no stock catalogue
+  ORDER
+  DRAWING
+  PHASE
+  A1
+  G350
+  1
+  ANGLE100x75x6
+  L
+     350.00
+     100.00
+      75.00
+       6.00
+       6.00
+       8.00
+       7.90
+       0.35
+       0.00
+       0.00
+       0.00
+       0.00
+  
+  
+  
+  
+BO
+  u    275.00o     25.00     18.00
+EN

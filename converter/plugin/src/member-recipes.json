@@ -1,0 +1,2246 @@
+{
+  "M_sharp": [
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Length",
+        "expression": "350 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Width",
+        "expression": "75 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Depth",
+        "expression": "100 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Thickness",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_WebThickness",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_OutsideRadius",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_RootRadius",
+        "expression": "0 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Profile",
+        "expression": "TEMPLATE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Family",
+        "expression": "RHS",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "NC1_TEMPLATE_Section"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-(NC1_TEMPLATE_Width) / 2) + (NC1_TEMPLATE_OutsideRadius)",
+            "-(NC1_TEMPLATE_Depth) / 2"
+          ],
+          [
+            "((NC1_TEMPLATE_Width) / 2) - (NC1_TEMPLATE_OutsideRadius)",
+            "-(NC1_TEMPLATE_Depth) / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "((NC1_TEMPLATE_Width) / 2) - (NC1_TEMPLATE_OutsideRadius)",
+          "(-(NC1_TEMPLATE_Depth) / 2) + (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "start": [
+          "((NC1_TEMPLATE_Width) / 2) - (NC1_TEMPLATE_OutsideRadius)",
+          "-(NC1_TEMPLATE_Depth) / 2"
+        ],
+        "end": [
+          "(NC1_TEMPLATE_Width) / 2",
+          "(-(NC1_TEMPLATE_Depth) / 2) + (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(NC1_TEMPLATE_Width) / 2",
+            "(-(NC1_TEMPLATE_Depth) / 2) + (NC1_TEMPLATE_OutsideRadius)"
+          ],
+          [
+            "(NC1_TEMPLATE_Width) / 2",
+            "((NC1_TEMPLATE_Depth) / 2) - (NC1_TEMPLATE_OutsideRadius)"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "((NC1_TEMPLATE_Width) / 2) - (NC1_TEMPLATE_OutsideRadius)",
+          "((NC1_TEMPLATE_Depth) / 2) - (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "start": [
+          "(NC1_TEMPLATE_Width) / 2",
+          "((NC1_TEMPLATE_Depth) / 2) - (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "end": [
+          "((NC1_TEMPLATE_Width) / 2) - (NC1_TEMPLATE_OutsideRadius)",
+          "(NC1_TEMPLATE_Depth) / 2"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((NC1_TEMPLATE_Width) / 2) - (NC1_TEMPLATE_OutsideRadius)",
+            "(NC1_TEMPLATE_Depth) / 2"
+          ],
+          [
+            "(-(NC1_TEMPLATE_Width) / 2) + (NC1_TEMPLATE_OutsideRadius)",
+            "(NC1_TEMPLATE_Depth) / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "(-(NC1_TEMPLATE_Width) / 2) + (NC1_TEMPLATE_OutsideRadius)",
+          "((NC1_TEMPLATE_Depth) / 2) - (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "start": [
+          "(-(NC1_TEMPLATE_Width) / 2) + (NC1_TEMPLATE_OutsideRadius)",
+          "(NC1_TEMPLATE_Depth) / 2"
+        ],
+        "end": [
+          "-(NC1_TEMPLATE_Width) / 2",
+          "((NC1_TEMPLATE_Depth) / 2) - (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-(NC1_TEMPLATE_Width) / 2",
+            "((NC1_TEMPLATE_Depth) / 2) - (NC1_TEMPLATE_OutsideRadius)"
+          ],
+          [
+            "-(NC1_TEMPLATE_Width) / 2",
+            "(-(NC1_TEMPLATE_Depth) / 2) + (NC1_TEMPLATE_OutsideRadius)"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "(-(NC1_TEMPLATE_Width) / 2) + (NC1_TEMPLATE_OutsideRadius)",
+          "(-(NC1_TEMPLATE_Depth) / 2) + (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "start": [
+          "-(NC1_TEMPLATE_Width) / 2",
+          "(-(NC1_TEMPLATE_Depth) / 2) + (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "end": [
+          "(-(NC1_TEMPLATE_Width) / 2) + (NC1_TEMPLATE_OutsideRadius)",
+          "-(NC1_TEMPLATE_Depth) / 2"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+            "-(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+          ],
+          [
+            "(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+            "-(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+            "-(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+          ],
+          [
+            "(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+            "(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+            "(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+          ],
+          [
+            "-(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+            "(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+            "(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+          ],
+          [
+            "-(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+            "-(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "NC1_TEMPLATE_Length",
+        "operation": "new",
+        "body_name": "NC1_TEMPLATE_Steel"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "material": "Steel",
+        "bodies": [
+          "NC1_TEMPLATE_Steel"
+        ]
+      }
+    }
+  ],
+  "M_curved": [
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Length",
+        "expression": "350 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Width",
+        "expression": "75 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Depth",
+        "expression": "100 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Thickness",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_WebThickness",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_OutsideRadius",
+        "expression": "12 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_RootRadius",
+        "expression": "8 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Profile",
+        "expression": "TEMPLATE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Family",
+        "expression": "RHS",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "NC1_TEMPLATE_Section"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-(NC1_TEMPLATE_Width) / 2) + (NC1_TEMPLATE_OutsideRadius)",
+            "-(NC1_TEMPLATE_Depth) / 2"
+          ],
+          [
+            "((NC1_TEMPLATE_Width) / 2) - (NC1_TEMPLATE_OutsideRadius)",
+            "-(NC1_TEMPLATE_Depth) / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "((NC1_TEMPLATE_Width) / 2) - (NC1_TEMPLATE_OutsideRadius)",
+          "(-(NC1_TEMPLATE_Depth) / 2) + (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "start": [
+          "((NC1_TEMPLATE_Width) / 2) - (NC1_TEMPLATE_OutsideRadius)",
+          "-(NC1_TEMPLATE_Depth) / 2"
+        ],
+        "end": [
+          "(NC1_TEMPLATE_Width) / 2",
+          "(-(NC1_TEMPLATE_Depth) / 2) + (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(NC1_TEMPLATE_Width) / 2",
+            "(-(NC1_TEMPLATE_Depth) / 2) + (NC1_TEMPLATE_OutsideRadius)"
+          ],
+          [
+            "(NC1_TEMPLATE_Width) / 2",
+            "((NC1_TEMPLATE_Depth) / 2) - (NC1_TEMPLATE_OutsideRadius)"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "((NC1_TEMPLATE_Width) / 2) - (NC1_TEMPLATE_OutsideRadius)",
+          "((NC1_TEMPLATE_Depth) / 2) - (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "start": [
+          "(NC1_TEMPLATE_Width) / 2",
+          "((NC1_TEMPLATE_Depth) / 2) - (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "end": [
+          "((NC1_TEMPLATE_Width) / 2) - (NC1_TEMPLATE_OutsideRadius)",
+          "(NC1_TEMPLATE_Depth) / 2"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((NC1_TEMPLATE_Width) / 2) - (NC1_TEMPLATE_OutsideRadius)",
+            "(NC1_TEMPLATE_Depth) / 2"
+          ],
+          [
+            "(-(NC1_TEMPLATE_Width) / 2) + (NC1_TEMPLATE_OutsideRadius)",
+            "(NC1_TEMPLATE_Depth) / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "(-(NC1_TEMPLATE_Width) / 2) + (NC1_TEMPLATE_OutsideRadius)",
+          "((NC1_TEMPLATE_Depth) / 2) - (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "start": [
+          "(-(NC1_TEMPLATE_Width) / 2) + (NC1_TEMPLATE_OutsideRadius)",
+          "(NC1_TEMPLATE_Depth) / 2"
+        ],
+        "end": [
+          "-(NC1_TEMPLATE_Width) / 2",
+          "((NC1_TEMPLATE_Depth) / 2) - (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-(NC1_TEMPLATE_Width) / 2",
+            "((NC1_TEMPLATE_Depth) / 2) - (NC1_TEMPLATE_OutsideRadius)"
+          ],
+          [
+            "-(NC1_TEMPLATE_Width) / 2",
+            "(-(NC1_TEMPLATE_Depth) / 2) + (NC1_TEMPLATE_OutsideRadius)"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "(-(NC1_TEMPLATE_Width) / 2) + (NC1_TEMPLATE_OutsideRadius)",
+          "(-(NC1_TEMPLATE_Depth) / 2) + (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "start": [
+          "-(NC1_TEMPLATE_Width) / 2",
+          "(-(NC1_TEMPLATE_Depth) / 2) + (NC1_TEMPLATE_OutsideRadius)"
+        ],
+        "end": [
+          "(-(NC1_TEMPLATE_Width) / 2) + (NC1_TEMPLATE_OutsideRadius)",
+          "-(NC1_TEMPLATE_Depth) / 2"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(-(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2) + (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)",
+            "-(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+          ],
+          [
+            "((NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2) - (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)",
+            "-(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "((NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2) - (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)",
+          "(-(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2) + (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)"
+        ],
+        "start": [
+          "((NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2) - (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)",
+          "-(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+        ],
+        "end": [
+          "(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+          "(-(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2) + (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+            "(-(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2) + (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)"
+          ],
+          [
+            "(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+            "((NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2) - (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "((NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2) - (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)",
+          "((NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2) - (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)"
+        ],
+        "start": [
+          "(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+          "((NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2) - (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)"
+        ],
+        "end": [
+          "((NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2) - (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)",
+          "(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "((NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2) - (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)",
+            "(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+          ],
+          [
+            "(-(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2) + (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)",
+            "(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "(-(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2) + (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)",
+          "((NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2) - (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)"
+        ],
+        "start": [
+          "(-(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2) + (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)",
+          "(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+        ],
+        "end": [
+          "-(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+          "((NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2) - (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+            "((NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2) - (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)"
+          ],
+          [
+            "-(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+            "(-(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2) + (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "(-(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2) + (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)",
+          "(-(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2) + (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)"
+        ],
+        "start": [
+          "-(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2",
+          "(-(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2) + (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)"
+        ],
+        "end": [
+          "(-(NC1_TEMPLATE_Width - 2 * NC1_TEMPLATE_Thickness) / 2) + (NC1_TEMPLATE_OutsideRadius - NC1_TEMPLATE_Thickness)",
+          "-(NC1_TEMPLATE_Depth - 2 * NC1_TEMPLATE_Thickness) / 2"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "NC1_TEMPLATE_Length",
+        "operation": "new",
+        "body_name": "NC1_TEMPLATE_Steel"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "material": "Steel",
+        "bodies": [
+          "NC1_TEMPLATE_Steel"
+        ]
+      }
+    }
+  ],
+  "U_sharp": [
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Length",
+        "expression": "350 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Width",
+        "expression": "75 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Depth",
+        "expression": "100 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Thickness",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_WebThickness",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_OutsideRadius",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_RootRadius",
+        "expression": "0 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Profile",
+        "expression": "TEMPLATE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Family",
+        "expression": "PFC",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "NC1_TEMPLATE_Section"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness + NC1_TEMPLATE_RootRadius",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness + NC1_TEMPLATE_RootRadius"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness - NC1_TEMPLATE_RootRadius"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness + NC1_TEMPLATE_RootRadius",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "NC1_TEMPLATE_Length",
+        "operation": "new",
+        "body_name": "NC1_TEMPLATE_Steel"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "material": "Steel",
+        "bodies": [
+          "NC1_TEMPLATE_Steel"
+        ]
+      }
+    }
+  ],
+  "U_curved": [
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Length",
+        "expression": "350 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Width",
+        "expression": "75 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Depth",
+        "expression": "100 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Thickness",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_WebThickness",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_OutsideRadius",
+        "expression": "12 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_RootRadius",
+        "expression": "8 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Profile",
+        "expression": "TEMPLATE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Family",
+        "expression": "PFC",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "NC1_TEMPLATE_Section"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness + NC1_TEMPLATE_RootRadius",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness + NC1_TEMPLATE_RootRadius",
+          "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness + NC1_TEMPLATE_RootRadius"
+        ],
+        "start": [
+          "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness",
+          "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness + NC1_TEMPLATE_RootRadius"
+        ],
+        "end": [
+          "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness + NC1_TEMPLATE_RootRadius",
+          "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness + NC1_TEMPLATE_RootRadius"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness - NC1_TEMPLATE_RootRadius"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness + NC1_TEMPLATE_RootRadius",
+          "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness - NC1_TEMPLATE_RootRadius"
+        ],
+        "start": [
+          "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness + NC1_TEMPLATE_RootRadius",
+          "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+        ],
+        "end": [
+          "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness",
+          "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness - NC1_TEMPLATE_RootRadius"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness + NC1_TEMPLATE_RootRadius",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "NC1_TEMPLATE_Length",
+        "operation": "new",
+        "body_name": "NC1_TEMPLATE_Steel"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "material": "Steel",
+        "bodies": [
+          "NC1_TEMPLATE_Steel"
+        ]
+      }
+    }
+  ],
+  "L_sharp": [
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Length",
+        "expression": "350 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Width",
+        "expression": "75 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Depth",
+        "expression": "100 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Thickness",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_WebThickness",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_OutsideRadius",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_RootRadius",
+        "expression": "0 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Profile",
+        "expression": "TEMPLATE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Family",
+        "expression": "EA",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "NC1_TEMPLATE_Section"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness + NC1_TEMPLATE_RootRadius",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness + NC1_TEMPLATE_RootRadius"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness",
+            "NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness",
+            "NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "NC1_TEMPLATE_Length",
+        "operation": "new",
+        "body_name": "NC1_TEMPLATE_Steel"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "material": "Steel",
+        "bodies": [
+          "NC1_TEMPLATE_Steel"
+        ]
+      }
+    }
+  ],
+  "L_curved": [
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Length",
+        "expression": "350 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Width",
+        "expression": "75 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Depth",
+        "expression": "100 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Thickness",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_WebThickness",
+        "expression": "6 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_OutsideRadius",
+        "expression": "12 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_RootRadius",
+        "expression": "8 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Profile",
+        "expression": "TEMPLATE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Family",
+        "expression": "EA",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "NC1_TEMPLATE_Section"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness + NC1_TEMPLATE_RootRadius",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness + NC1_TEMPLATE_RootRadius",
+          "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness + NC1_TEMPLATE_RootRadius"
+        ],
+        "start": [
+          "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness",
+          "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness + NC1_TEMPLATE_RootRadius"
+        ],
+        "end": [
+          "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness + NC1_TEMPLATE_RootRadius",
+          "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness + NC1_TEMPLATE_RootRadius"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness",
+            "NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2 + NC1_TEMPLATE_WebThickness",
+            "NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "NC1_TEMPLATE_Length",
+        "operation": "new",
+        "body_name": "NC1_TEMPLATE_Steel"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "material": "Steel",
+        "bodies": [
+          "NC1_TEMPLATE_Steel"
+        ]
+      }
+    }
+  ],
+  "I_sharp": [
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Length",
+        "expression": "350 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Width",
+        "expression": "120 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Depth",
+        "expression": "220 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Thickness",
+        "expression": "12 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_WebThickness",
+        "expression": "8 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_RootRadius",
+        "expression": "0 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Profile",
+        "unit": "text",
+        "expression": "TEMPLATE"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Family",
+        "unit": "text",
+        "expression": "TEMPLATE"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "NC1_TEMPLATE_Section",
+        "plane": "YZ"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "NC1_TEMPLATE_WebThickness / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_WebThickness / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "NC1_TEMPLATE_WebThickness / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_WebThickness / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "-NC1_TEMPLATE_WebThickness / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_WebThickness / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "-NC1_TEMPLATE_WebThickness / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_WebThickness / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "NC1_TEMPLATE_Length",
+        "operation": "new",
+        "body_name": "NC1_TEMPLATE_Steel"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "material": "Steel",
+        "bodies": [
+          "NC1_TEMPLATE_Steel"
+        ]
+      }
+    }
+  ],
+  "I_curved": [
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Length",
+        "expression": "350 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Width",
+        "expression": "120 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Depth",
+        "expression": "220 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Thickness",
+        "expression": "12 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_WebThickness",
+        "expression": "8 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_RootRadius",
+        "expression": "8 mm"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Profile",
+        "unit": "text",
+        "expression": "TEMPLATE"
+      }
+    },
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "NC1_TEMPLATE_Family",
+        "unit": "text",
+        "expression": "TEMPLATE"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "NC1_TEMPLATE_Section",
+        "plane": "YZ"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "NC1_TEMPLATE_WebThickness / 2 + NC1_TEMPLATE_RootRadius",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "NC1_TEMPLATE_WebThickness / 2 + NC1_TEMPLATE_RootRadius",
+          "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness + NC1_TEMPLATE_RootRadius"
+        ],
+        "start": [
+          "NC1_TEMPLATE_WebThickness / 2",
+          "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness + NC1_TEMPLATE_RootRadius"
+        ],
+        "end": [
+          "NC1_TEMPLATE_WebThickness / 2 + NC1_TEMPLATE_RootRadius",
+          "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_WebThickness / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness + NC1_TEMPLATE_RootRadius"
+          ],
+          [
+            "NC1_TEMPLATE_WebThickness / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness - NC1_TEMPLATE_RootRadius"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "NC1_TEMPLATE_WebThickness / 2 + NC1_TEMPLATE_RootRadius",
+          "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness - NC1_TEMPLATE_RootRadius"
+        ],
+        "start": [
+          "NC1_TEMPLATE_WebThickness / 2 + NC1_TEMPLATE_RootRadius",
+          "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+        ],
+        "end": [
+          "NC1_TEMPLATE_WebThickness / 2",
+          "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness - NC1_TEMPLATE_RootRadius"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_WebThickness / 2 + NC1_TEMPLATE_RootRadius",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "-NC1_TEMPLATE_WebThickness / 2 - NC1_TEMPLATE_RootRadius",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "-NC1_TEMPLATE_WebThickness / 2 - NC1_TEMPLATE_RootRadius",
+          "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness - NC1_TEMPLATE_RootRadius"
+        ],
+        "start": [
+          "-NC1_TEMPLATE_WebThickness / 2",
+          "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness - NC1_TEMPLATE_RootRadius"
+        ],
+        "end": [
+          "-NC1_TEMPLATE_WebThickness / 2 - NC1_TEMPLATE_RootRadius",
+          "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_WebThickness / 2",
+            "NC1_TEMPLATE_Depth / 2 - NC1_TEMPLATE_Thickness - NC1_TEMPLATE_RootRadius"
+          ],
+          [
+            "-NC1_TEMPLATE_WebThickness / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness + NC1_TEMPLATE_RootRadius"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          "-NC1_TEMPLATE_WebThickness / 2 - NC1_TEMPLATE_RootRadius",
+          "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness + NC1_TEMPLATE_RootRadius"
+        ],
+        "start": [
+          "-NC1_TEMPLATE_WebThickness / 2 - NC1_TEMPLATE_RootRadius",
+          "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+        ],
+        "end": [
+          "-NC1_TEMPLATE_WebThickness / 2",
+          "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness + NC1_TEMPLATE_RootRadius"
+        ],
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-NC1_TEMPLATE_WebThickness / 2 - NC1_TEMPLATE_RootRadius",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ],
+          [
+            "-NC1_TEMPLATE_Width / 2",
+            "-NC1_TEMPLATE_Depth / 2 + NC1_TEMPLATE_Thickness"
+          ]
+        ],
+        "infer": false,
+        "connect": false
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "NC1_TEMPLATE_Length",
+        "operation": "new",
+        "body_name": "NC1_TEMPLATE_Steel"
+      }
+    },
+    {
+      "command": "material.assign",
+      "params": {
+        "material": "Steel",
+        "bodies": [
+          "NC1_TEMPLATE_Steel"
+        ]
+      }
+    }
+  ]
+}

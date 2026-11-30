@@ -1,0 +1,6 @@
+{
+  "entry": "import-nc1",
+  "params": {"file": "refuse-ub-bevel.nc1", "skip_si": true, "skip_layout_marking": true},
+  "grants": {"folders": [{"name":"drawings","from":"drawings","read":true,"write":false}]},
+  "expect": {"error":"unsupported"}
+}

@@ -1,0 +1,36 @@
+{
+  "entry": "export-step",
+  "params": {
+    "file": "drilled_rhs.step",
+    "quantity": 1,
+    "grade": "TEST_ONLY",
+    "mode": "strict",
+    "orientation_confirmed": true,
+    "part_mark": "RHS-01"
+  },
+  "grants": {
+    "folders": [
+      {
+        "name": "drawings",
+        "from": "drawings",
+        "read": true,
+        "write": false
+      },
+      {
+        "name": "nc1",
+        "read": false,
+        "write": true
+      }
+    ]
+  },
+  "expect": {
+    "files": [
+      "nc1/RHS-01.nc1"
+    ],
+    "reply": {
+      "result": {
+        "output": "RHS-01.nc1"
+      }
+    }
+  }
+}

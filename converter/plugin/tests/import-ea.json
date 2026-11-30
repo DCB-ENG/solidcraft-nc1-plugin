@@ -1,0 +1,25 @@
+{
+  "entry": "import-nc1",
+  "params": {
+    "file": "import-ea.nc1"
+  },
+  "grants": {
+    "folders": [
+      {
+        "name": "drawings",
+        "from": "drawings",
+        "read": true,
+        "write": false
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "family": "EA",
+        "holes": 4,
+        "length_mm": 350
+      }
+    }
+  }
+}

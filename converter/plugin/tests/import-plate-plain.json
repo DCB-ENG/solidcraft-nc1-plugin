@@ -1,0 +1,6 @@
+{
+  "entry": "import-nc1",
+  "params": {"file": "import-plate-plain.nc1"},
+  "grants": {"folders": [{"name":"drawings","from":"drawings","read":true,"write":false}]},
+  "expect": {"reply": {"result":{"family":"PLATE","length_mm":120,"holes":0,"cut_outs":0}}}
+}

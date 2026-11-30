@@ -1,0 +1,15 @@
+{
+  "entry": "import-nc1",
+  "params": {
+    "file": "../picked.nc1",
+    "selected_file": {
+      "name": "../picked.nc1",
+      "text": "ST\r\n** RHS.nc1\r\n  SYNTHETIC\r\n  IMPORT-TEST\r\n  1\r\n  RHS\r\n  TEST_ONLY\r\n  3\r\n  RHS100X75X6\r\n  M\r\n     350.00\r\n     100.00\r\n      75.00\r\n       6.00\r\n       6.00\r\n      12.00\r\n     14.627\r\n      0.000\r\n      0.000\r\n      0.000\r\n      0.000\r\n      0.000\r\n  \r\n  \r\n  \r\n  \r\n**DSTV-NC-VERSION-8-AUSSENRADIUS=12.00\r\nAK\r\n  v      0.00u      0.00      0.00      0.00      0.00      0.00      0.00\r\n       350.00       0.00      0.00      0.00      0.00      0.00      0.00\r\n       350.00     100.00      0.00      0.00      0.00      0.00      0.00\r\n         0.00     100.00      0.00      0.00      0.00      0.00      0.00\r\n         0.00       0.00      0.00      0.00      0.00      0.00      0.00\r\nBO\r\n  h     83.00u     65.00     12.00\r\n  u    213.00u     43.00     10.00\r\n  v     37.00u     32.00     10.00\r\n  o    121.00u     25.00      8.00\r\nEN"
+    }
+  },
+  "grants": {},
+  "expect": {
+    "error": "invalid_input",
+    "message": "bound to the file"
+  }
+}

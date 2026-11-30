@@ -1,0 +1,13 @@
+{
+  "entry": "review-dxf",
+  "params": {
+    "file": "plate_cutout.dxf",
+    "units": "mm",
+    "cutting_layers": "CUT",
+    "thickness_mm": 8
+  },
+  "grants": {},
+  "expect": {
+    "error": "permission_denied"
+  }
+}

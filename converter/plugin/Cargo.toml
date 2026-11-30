@@ -1,0 +1,30 @@
+[package]
+name = "solidcraft-dstv-plugin"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+resolver = "3"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+solidcraft-nc1-io = { path = "../../native-integration/nc1/crates/io" }
+step-dstv-core = { path = "../core", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wit-bindgen = { version = "=0.63.0", default-features = false, features = ["macros", "realloc"] }
+
+[patch.crates-io]
+web-time = { path = "host-clock" }
+truck-geometry = { path = "../../native/solidcraft/vendor/truck-geometry" }
+truck-shapeops = { path = "../../native/solidcraft/vendor/truck-shapeops" }
+truck-stepio = { path = "../../native/solidcraft/vendor/truck-stepio" }
+truck-meshalgo = { path = "../../native/solidcraft/vendor/truck-meshalgo" }
+matext4cgmath = { path = "../../native/solidcraft/vendor/matext4cgmath" }
+
+[profile.release]
+opt-level = 2
+strip = "debuginfo"

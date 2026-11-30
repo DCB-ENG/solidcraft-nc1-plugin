@@ -1,0 +1,25 @@
+{
+  "entry": "import-nc1",
+  "params": {
+    "file": "import-shs.nc1"
+  },
+  "grants": {
+    "folders": [
+      {
+        "name": "drawings",
+        "from": "drawings",
+        "read": true,
+        "write": false
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "family": "SHS",
+        "holes": 4,
+        "length_mm": 350
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+[workspace]
+resolver = "3"
+members = ["crates/io"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+schemars = "1.2"
+solidcraft-nc1-io = { path = "crates/io" }
+
+[patch.crates-io]
+truck-geometry = { path = "../../upstream/solidcraft/vendor/truck-geometry" }
+truck-shapeops = { path = "../../upstream/solidcraft/vendor/truck-shapeops" }
+truck-stepio = { path = "../../upstream/solidcraft/vendor/truck-stepio" }
+truck-meshalgo = { path = "../../upstream/solidcraft/vendor/truck-meshalgo" }
+matext4cgmath = { path = "../../upstream/solidcraft/vendor/matext4cgmath" }
+
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 2
+[profile.ci]
+inherits = "dev"
+debug = "line-tables-only"
+debug-assertions = false
+overflow-checks = true
+incremental = false
+[profile.ci.package."*"]
+opt-level = 2
+debug = false

@@ -1,0 +1,26 @@
+{
+  "entry": "nc1",
+  "params": {
+    "file": "import-rhs.nc1",
+    "action": "import-nc1"
+  },
+  "grants": {
+    "folders": [
+      {
+        "name": "drawings",
+        "from": "drawings",
+        "read": true,
+        "write": false
+      }
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "family": "RHS",
+        "holes": 4,
+        "length_mm": 350
+      }
+    }
+  }
+}
