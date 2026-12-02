@@ -6,8 +6,16 @@ use serde_json::{Value, json};
 
 const WORK: &str = "step-cache";
 
+pub(super) fn body_for_dialog() -> Result<String, PluginError> {
+    let design = run(
+        "document.inspect",
+        json!({"bodies": false, "measure": false, "timeline": false, "sketch_counts": false}),
+    )?;
+    selected_body(&design["selection"])
+}
+
 pub(super) fn snapshot() -> Result<(String, String), PluginError> {
-    let body = selected_body(&run("selection.get", json!({"detail": true}))?)?;
+    let body = selected_body(&run("selection.get", json!({"detail": true}))?["items"])?;
     let folder = working_folder()?;
     let design = run("document.revision", json!({}))?;
     let id = design["document_id"]
@@ -47,8 +55,8 @@ pub(super) fn snapshot() -> Result<(String, String), PluginError> {
     Ok((body, text))
 }
 
-fn selected_body(selection: &Value) -> Result<String, PluginError> {
-    let Some([item]) = selection["items"].as_array().map(Vec::as_slice) else {
+fn selected_body(items: &Value) -> Result<String, PluginError> {
+    let Some([item]) = items.as_array().map(Vec::as_slice) else {
         return Err(invalid(
             "selection",
             "Select one body, a face on it, or a component with one body.",

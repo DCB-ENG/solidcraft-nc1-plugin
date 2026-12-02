@@ -328,6 +328,13 @@ impl StepAssembly {
     pub fn export_part(&self, index: usize, options: &ExportOptions, features: &marking::ExportFeatures) -> Result<String> {
         self.member(index)?.export(options, features)
     }
+
+    pub fn export_part_tube_header_mitres(&self, index: usize, options: &ExportOptions) -> Result<String> {
+        match self.member(index)? {
+            Member::Section(section) => section.export_tube_header_mitres(options),
+            Member::Plate(_) => Err("The selected assembly member is not a tube.".into()),
+        }
+    }
 }
 
 #[cfg(feature = "browser")]

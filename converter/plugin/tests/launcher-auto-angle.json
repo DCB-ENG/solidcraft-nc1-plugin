@@ -1,0 +1,38 @@
+{
+  "entry": "nc1",
+  "params": {
+    "action": "export-step",
+    "file": "plain-mitred-ua.step",
+    "part_mark": "ANGLE_TEST",
+    "grade": "TEST_ONLY",
+    "quantity": 1,
+    "orientation_confirmed": true,
+    "job_number": "SYNTHETIC"
+  },
+  "grants": {
+    "folders": [
+      {
+        "name": "drawings",
+        "from": "drawings",
+        "read": true,
+        "write": false
+      },
+      {
+        "name": "nc1",
+        "read": false,
+        "write": true
+      }
+    ]
+  },
+  "expect": {
+    "files": [
+      "nc1/ANGLE_TEST.nc1"
+    ],
+    "reply": {
+      "result": {
+        "profile": "UA150.00x90.00x10.00",
+        "output": "ANGLE_TEST.nc1"
+      }
+    }
+  }
+}

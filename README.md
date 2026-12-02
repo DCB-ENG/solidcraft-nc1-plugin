@@ -1,6 +1,16 @@
 # Steel NC1 Converter for SolidCraft
 
-This source snapshot corresponds to the v0.3.8 desktop plugin. The plugin converts supported SolidCraft solids and STEP or DXF files to DSTV NC1. It also reconstructs supported NC1 files as editable SolidCraft parts. [Public binary release and supported geometry](https://github.com/DCB-ENG/solidcraft-nc1-plugin/releases/tag/v0.3.8)
+[Download v0.3.9-preview.4](https://github.com/DCB-ENG/solidcraft-nc1-plugin/releases/tag/v0.3.9-preview.4)
+
+This local v0.3.9-preview.4 build is based on the v0.3.8 desktop plugin. It converts supported SolidCraft solids and STEP or DXF files to DSTV NC1 and reconstructs supported NC1 files as editable SolidCraft parts. [v0.3.8 release and supported geometry](https://github.com/DCB-ENG/solidcraft-nc1-plugin/releases/tag/v0.3.8)
+
+In SolidCraft 0.53.0, select a body and open **Weldments → NC1 Tools → Export Part to NC1**. The part mark is suggested from the selected body name, with spaces and punctuation converted to underscores. Edit the mark if needed, review the member orientation, enter the remaining NC1 fields, and click **Run**. Export applies the same rules to selected bodies and file-based exports.
+
+Standard geometry uses the verified DSTV representation. Supported planar EA/UA and RHS/SHS mitres include explicit bevels on the affected edges. A tube end that cannot be represented with its verified through-wall geometry produces an error. The destination viewer can be used to check the mitre and both edges of the beveled leg.
+
+The dialog's live Preview controls on-screen model changes. Use **Run** to write the NC1 file.
+
+The included Windows **Browse NC1** launcher opens a file picker, then opens the populated import form in SolidCraft for review. It accepts preview versions of the converter with a version number above 0.3.3.
 
 ## Build on Windows
 

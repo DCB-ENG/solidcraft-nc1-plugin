@@ -646,7 +646,6 @@ pub(super) fn equivalent_plate_regions(current: &Region2, expected: &Region2, pr
 pub(super) fn equivalent_mitre(current: &Body, expected: &Body) -> Result<()> {
     equivalent_mitre_with_tolerance(current, expected, mitre_geometry::TOL)
 }
-#[cfg(test)]
 pub(super) fn equivalent_mitre_with_tolerance(current: &Body, expected: &Body, tolerance: f64) -> Result<()> {
     let options = VerificationOptions::new(tolerance)?;
     compare(current, expected, Some(options.mitre_tolerance_mm), false)

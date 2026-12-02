@@ -1,0 +1,37 @@
+{
+  "entry": "nc1",
+  "params": {
+    "action": "export-step",
+    "file": "simple-mitred-rhs.step",
+    "part_mark": "TUBE_TEST",
+    "grade": "TEST_ONLY",
+    "quantity": 1,
+    "orientation_confirmed": true,
+    "job_number": "SYNTHETIC"
+  },
+  "grants": {
+    "folders": [
+      {
+        "name": "drawings",
+        "from": "drawings",
+        "read": true,
+        "write": false
+      },
+      {
+        "name": "nc1",
+        "read": false,
+        "write": true
+      }
+    ]
+  },
+  "expect": {
+    "files": [
+      "nc1/TUBE_TEST.nc1"
+    ],
+    "reply": {
+      "result": {
+        "output": "TUBE_TEST.nc1"
+      }
+    }
+  }
+}

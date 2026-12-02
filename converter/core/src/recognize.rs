@@ -34,6 +34,9 @@ pub(super) fn analyze(body: &Body, name: &str, orientation: Orientation, mitre_t
         return Ok(a);
     }
     if let Some(d) = super::mitre_geometry::detect(body)? {
+        if d.yp.len() == 3 && d.zp.len() == 3 {
+            return super::open_profiles::analyze_angle_mitre(body, name, orientation, &d, mitre_tolerance_mm);
+        }
         return super::i_profiles::analyze_mitre(body, name, orientation, &d.yp, &d.zp, &d.cylinders, d.ends, mitre_tolerance_mm);
     }
     let mut planes = [Vec::new(), Vec::new(), Vec::new()];

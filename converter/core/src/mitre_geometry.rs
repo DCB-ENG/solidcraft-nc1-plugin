@@ -369,11 +369,19 @@ pub(crate) fn stock(w: f64, h: f64, tf: f64, tw: f64, r: f64, yl: f64, zl: f64, 
             }
         }
     }
+    loft_outline(&outline, ends, |p| (p.x + yl, p.y + zl))
+}
+
+pub(super) fn loft_outline(
+    outline: &Loop2,
+    ends: [EndPlane; 2],
+    section_coordinates: impl Fn(Vec2) -> (f64, f64),
+) -> Result<kernel::Body> {
     let mut sections = Vec::new();
     for end in ends {
         let plane = end.plane()?;
         let local = |p: Vec2| {
-            let (y, z) = (p.x + yl, p.y + zl);
+            let (y, z) = section_coordinates(p);
             plane.to_local(Vec3::new(end.x(y, z), y, z))
         };
         let mut segs = Vec::new();

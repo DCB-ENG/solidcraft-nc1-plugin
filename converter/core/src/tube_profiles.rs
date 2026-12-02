@@ -789,7 +789,8 @@ fn planar_ends(body: &Body, faces: &[usize]) -> Option<[EndPlane; 2]> {
 
 pub(crate) fn write_header_mitres(a: &Analysis, options: &ExportOptions) -> Result<String> {
     let info = a.tube_end_profiles.as_ref().ok_or("Header-angle export requires a verified mitred RHS or SHS.")?;
-    let ends = info.header_ends.ok_or("Header-angle export requires two single-axis planar end cuts and continuous tube walls. Use ProCAM contours for other cuts.")?;
+    let ends =
+        info.header_ends.ok_or("Preserving the tube bevel requires single-axis planar end cuts and continuous tube walls.")?;
     if !matches!(options.mode, Mode::Procam) || !a.holes.is_empty() || !a.edge_slots.is_empty() || !a.end_copes.is_empty() {
         return Err("Tube header-angle export requires ProCAM and a part with planar ends only.".into());
     }
@@ -855,20 +856,21 @@ pub(crate) fn write_header_mitres(a: &Analysis, options: &ExportOptions) -> Resu
         &lines,
         &header_faces(decoded_ends, d, width, height, wall),
         &header_face_bevels(ends, wall),
+        27,
         length,
         wall,
     )?;
     Ok(text)
 }
 
-struct HeaderFace {
-    name: char,
-    outside: [[f64; 2]; 5],
-    inside_x: [f64; 5],
+pub(super) struct HeaderFace {
+    pub name: char,
+    pub outside: [[f64; 2]; 5],
+    pub inside_x: [f64; 5],
 }
 
 impl HeaderFace {
-    fn long_x(&self, i: usize) -> f64 {
+    pub(super) fn long_x(&self, i: usize) -> f64 {
         let outside = self.outside[i][0];
         if matches!(i, 1 | 2) { outside.max(self.inside_x[i]) } else { outside.min(self.inside_x[i]) }
     }
@@ -922,9 +924,18 @@ fn header_face_bevels(ends: [EndPlane; 2], wall: f64) -> TubeBevels {
     })
 }
 
-fn verify_header_faces(lines: &[&str], faces: &[HeaderFace; 4], bevels: &TubeBevels, length: f64, wall: f64) -> Result<()> {
-    let invalid = || "Tube AK blocks must match the long edges of the verified bevels.".to_string();
-    let mut index = 27;
+pub(super) fn verify_header_faces(
+    lines: &[&str],
+    faces: &[HeaderFace],
+    bevels: &[[[f64; 2]; 5]],
+    mut index: usize,
+    length: f64,
+    wall: f64,
+) -> Result<()> {
+    let invalid = || "AK blocks must match the long edges of the verified bevels.".to_string();
+    if faces.len() != bevels.len() {
+        return Err(invalid());
+    }
     for (face, preparations) in faces.iter().zip(bevels) {
         if lines.get(index) != Some(&"AK") {
             return Err(invalid());
@@ -947,10 +958,18 @@ fn verify_header_faces(lines: &[&str], faces: &[HeaderFace; 4], bevels: &TubeBev
             let actual_q = row[15..24].trim().parse::<f64>().map_err(err)?;
             let actual_angle = row[35..44].trim().parse::<f64>().map_err(err)?;
             let actual_level = row[45..54].trim().parse::<f64>().map_err(err)?;
-            if !(0.0..=length).contains(&actual_x) || (actual_x - face.long_x(i)).abs() > mitre_geometry::TOL || actual_q != q {
+            if !(0.0..=length).contains(&actual_x)
+                || (actual_x - face.long_x(i)).abs() > mitre_geometry::TOL
+                || !actual_q.is_finite()
+                || (actual_q - q).abs() > 0.0051
+            {
                 return Err(invalid());
             }
-            if !actual_angle.is_finite() || (actual_angle - angle).abs() > 0.0051 || actual_level != level {
+            if !actual_angle.is_finite()
+                || (actual_angle - angle).abs() > 0.0051
+                || !actual_level.is_finite()
+                || (actual_level - level).abs() > 0.0051
+            {
                 return Err("Rounded AK bevel fields differ from the verified through-wall end cut.".into());
             }
             decoded[i] = [actual_x, actual_q];

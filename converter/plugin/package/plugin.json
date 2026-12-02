@@ -1,18 +1,21 @@
 {
   "id": "solidcraft-dstv",
   "name": "Steel NC1 Converter",
-  "version": "0.3.8",
+  "version": "0.3.9-preview.4",
   "description": "Import supported NC1 as editable members or plates, or convert the selected SolidCraft part, STEP and DXF files to NC1.",
   "capabilities": [
     "commands@0.2",
-    "forms@0.1"
+    "forms@0.1",
+    "dialog@0.1"
   ],
   "runtime": {
     "module": "converter.wasm",
     "commands": [
+      "document.inspect",
       "selection.get",
       "component.list",
       "document.revision",
+      "plugin.preview",
       "plugin.grants",
       "file.export_step",
       "document.inspect",
@@ -119,7 +122,9 @@
               "default": false,
               "x-solidcraft-visible-when": {
                 "field": "action",
-                "in": ["import-nc1"]
+                "in": [
+                  "import-nc1"
+                ]
               }
             },
             "skip_layout_marking": {
@@ -129,7 +134,9 @@
               "default": false,
               "x-solidcraft-visible-when": {
                 "field": "action",
-                "in": ["import-nc1"]
+                "in": [
+                  "import-nc1"
+                ]
               }
             },
             "job_number": {
@@ -158,7 +165,8 @@
                   "export-step",
                   "export-dxf"
                 ]
-              }
+              },
+              "description": "Suggested from the selected body. Edit to change the filename. Use letters, numbers, underscores or hyphens."
             },
             "grade": {
               "type": "string",
@@ -180,40 +188,6 @@
               "minimum": 1,
               "maximum": 9999,
               "default": 1,
-              "x-solidcraft-visible-when": {
-                "field": "action",
-                "in": [
-                  "export-selection",
-                  "export-step",
-                  "export-dxf"
-                ]
-              }
-            },
-            "mode": {
-              "type": "string",
-              "title": "NC1 format",
-              "default": "strict",
-              "oneOf": [
-                {
-                  "const": "strict",
-                  "title": "Strict DSTV"
-                },
-                {
-                  "const": "procam",
-                  "title": "ProCAM contours"
-                },
-                {
-                  "const": "procam_tube_header",
-                  "title": "ProCAM tube header angles (preview)",
-                  "x-solidcraft-when": {
-                    "field": "action",
-                    "in": [
-                      "export-selection",
-                      "export-step"
-                    ]
-                  }
-                }
-              ],
               "x-solidcraft-visible-when": {
                 "field": "action",
                 "in": [
@@ -298,14 +272,14 @@
             "part_mark",
             "grade",
             "quantity",
-            "mode",
             "orientation_confirmed",
             "units",
             "cutting_layers",
             "thickness_mm"
           ],
           "additionalProperties": false
-        }
+        },
+        "dialog_hook": true
       },
       {
         "name": "import-nc1",
@@ -385,7 +359,8 @@
               "type": "string",
               "title": "Part mark and NC1 filename",
               "minLength": 1,
-              "maxLength": 80
+              "maxLength": 80,
+              "description": "Suggested from the selected body. Edit to change the filename. Use letters, numbers, underscores or hyphens."
             },
             "grade": {
               "type": "string",
@@ -400,25 +375,6 @@
               "maximum": 9999,
               "default": 1
             },
-            "mode": {
-              "type": "string",
-              "title": "NC1 format",
-              "default": "strict",
-              "oneOf": [
-                {
-                  "const": "strict",
-                  "title": "Strict DSTV"
-                },
-                {
-                  "const": "procam",
-                  "title": "ProCAM contours"
-                },
-                {
-                  "const": "procam_tube_header",
-                  "title": "ProCAM tube header angles (preview)"
-                }
-              ]
-            },
             "orientation_confirmed": {
               "type": "boolean",
               "title": "I reviewed the selected part, origin and faces",
@@ -429,12 +385,12 @@
             "part_mark",
             "grade",
             "quantity",
-            "mode",
             "orientation_confirmed"
           ],
           "additionalProperties": false,
           "x-solidcraft-icon": "icons/export-selection.svg"
-        }
+        },
+        "dialog_hook": true
       },
       {
         "name": "review-step",
@@ -517,25 +473,6 @@
               "maximum": 9999,
               "default": 1
             },
-            "mode": {
-              "type": "string",
-              "title": "NC1 format",
-              "default": "strict",
-              "oneOf": [
-                {
-                  "const": "strict",
-                  "title": "Strict DSTV"
-                },
-                {
-                  "const": "procam",
-                  "title": "ProCAM contours"
-                },
-                {
-                  "const": "procam_tube_header",
-                  "title": "ProCAM tube header angles (preview)"
-                }
-              ]
-            },
             "orientation_confirmed": {
               "type": "boolean",
               "title": "I have checked the part, origin and face directions",
@@ -547,7 +484,6 @@
             "part_mark",
             "grade",
             "quantity",
-            "mode",
             "orientation_confirmed"
           ],
           "additionalProperties": false,
@@ -672,15 +608,6 @@
               "maximum": 9999,
               "default": 1
             },
-            "mode": {
-              "type": "string",
-              "title": "NC1 format",
-              "enum": [
-                "strict",
-                "procam"
-              ],
-              "default": "strict"
-            },
             "orientation_confirmed": {
               "type": "boolean",
               "title": "I have checked the part, origin and face directions",
@@ -695,7 +622,6 @@
             "part_mark",
             "grade",
             "quantity",
-            "mode",
             "orientation_confirmed"
           ],
           "additionalProperties": false,

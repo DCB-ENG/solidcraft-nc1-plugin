@@ -4,8 +4,10 @@
     "part_mark": "UNSELECTED",
     "grade": "TEST_ONLY",
     "quantity": 1,
-    "mode": "strict",
     "orientation_confirmed": true
   },
-  "expect": {"error": "invalid_input", "message": "Select one body"}
+  "expect": {
+    "error": "invalid_input",
+    "message": "Select one body"
+  }
 }

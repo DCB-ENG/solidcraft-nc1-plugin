@@ -1,10 +1,11 @@
-wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
+wit_bindgen::generate!({ path: "wit", world: "command-dialog-plugin" });
 
+mod dialog;
 mod member;
 mod selection;
 
 use craft::plugin::{
-    files,
+    commands, files,
     types::{FieldFailure, PluginError},
 };
 use exports::craft::plugin::entry::Guest;
@@ -20,14 +21,6 @@ use step_dstv_core::{
 
 struct Plugin;
 
-#[derive(Clone, Copy, Deserialize)]
-#[serde(rename_all = "snake_case")]
-enum ExportMode {
-    Strict,
-    Procam,
-    ProcamTubeHeader,
-}
-
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Input {
@@ -40,7 +33,6 @@ struct Input {
     part_mark: Option<String>,
     grade: Option<String>,
     quantity: Option<u32>,
-    mode: Option<ExportMode>,
     orientation_confirmed: Option<bool>,
 }
 
@@ -49,6 +41,10 @@ enum Drawing {
     Section(RecognizedSection),
     Plate(PlateConversion),
     Layout(DxfBatch),
+}
+
+fn has_angle_mitre(analysis: &Value) -> bool {
+    matches!(analysis["family"].as_str(), Some("EA" | "UA")) && analysis["mitres"].is_object()
 }
 
 impl Drawing {
@@ -159,20 +155,28 @@ impl Drawing {
     fn export(
         &self,
         part: usize,
-        options: &ExportOptions,
-        format: ExportMode,
+        mut options: ExportOptions,
+        analysis: &Value,
     ) -> Result<String, String> {
-        if matches!(format, ExportMode::ProcamTubeHeader) {
+        // The desktop uses one rule for all inputs. Select the representation
+        // from the verified geometry, never by retrying a failed export in a
+        // more permissive format.
+        if analysis["tube_end_profiles"].is_object() {
+            options.mode = Mode::Procam;
             return match self {
-                Self::Section(section) if part == 0 => section.export_tube_header_mitres(options),
-                _ => Err("Tube header angles require a single STEP steel tube or a selected SolidCraft tube.".into()),
+                Self::Section(section) if part == 0 => section.export_tube_header_mitres(&options),
+                Self::Assembly(step) => step.export_part_tube_header_mitres(part, &options),
+                _ => Err("The profiled tube did not resolve to a verified steel member.".into()),
             };
         }
+        if has_angle_mitre(analysis) {
+            options.mode = Mode::Procam;
+        }
         match self {
-            Self::Assembly(step) => step.export_part(part, options, &ExportFeatures::default()),
-            Self::Section(section) if part == 0 => section.export(options),
-            Self::Plate(plate) if part == 0 => plate.export(options),
-            Self::Layout(layout) => layout.part(part)?.export(options),
+            Self::Assembly(step) => step.export_part(part, &options, &ExportFeatures::default()),
+            Self::Section(section) if part == 0 => section.export(&options),
+            Self::Plate(plate) if part == 0 => plate.export(&options),
+            Self::Layout(layout) => layout.part(part)?.export(&options),
             _ => Err("This drawing has one part.".into()),
         }
     }
@@ -208,7 +212,24 @@ fn set_job_number(mut text: String, job_number: &str) -> Result<String, PluginEr
 
 impl Guest for Plugin {
     fn execute(entry: String, params: String) -> Result<String, PluginError> {
-        if entry == "nc1" {
+        if matches!(
+            entry.as_str(),
+            "nc1" | "export-selection" | "export-step" | "export-dxf"
+        ) {
+            let status = commands::run("plugin.preview", "{}")?;
+            let status: Value = serde_json::from_str(&status).map_err(|e| invalid("preview", e))?;
+            match status["preview"].as_bool() {
+                Some(true) => return Ok(json!({"preview": true}).to_string()),
+                Some(false) => {}
+                None => {
+                    return Err(invalid(
+                        "preview",
+                        "SolidCraft did not confirm the run mode.",
+                    ));
+                }
+            }
+        }
+        let (entry, params) = if entry == "nc1" {
             let mut values: serde_json::Map<String, Value> =
                 serde_json::from_str(&params).map_err(|e| invalid("params", e))?;
             let action = values
@@ -236,8 +257,10 @@ impl Guest for Plugin {
                 craft::plugin::forms::open(&action, &Value::Object(values).to_string())?;
                 return Ok(json!({"message":"Review form opened."}).to_string());
             }
-            return Self::execute(action, Value::Object(values).to_string());
-        }
+            (action, Value::Object(values).to_string())
+        } else {
+            (entry, params)
+        };
         if entry == "import-nc1" {
             return member::import(&params);
         }
@@ -295,10 +318,10 @@ impl Guest for Plugin {
         if let Some(body) = selected_body {
             result["selected_body"] = json!(body);
         }
+        if has_angle_mitre(&analysis) {
+            result["mitres"] = analysis["mitres"].clone();
+        }
         if export {
-            let format = input
-                .mode
-                .ok_or_else(|| invalid("mode", "Choose an NC1 format."))?;
             let options = ExportOptions {
                 part_mark: input
                     .part_mark
@@ -310,17 +333,14 @@ impl Guest for Plugin {
                     .quantity
                     .ok_or_else(|| invalid("quantity", "Enter the quantity."))?,
                 profile: profile.into(),
-                mode: match format {
-                    ExportMode::Strict => Mode::Strict,
-                    ExportMode::Procam | ExportMode::ProcamTubeHeader => Mode::Procam,
-                },
+                mode: Mode::Strict,
                 orientation_confirmed: input.orientation_confirmed.unwrap_or(false),
             };
+            let name = format!("{}.nc1", options.part_mark);
             let text = drawing
-                .export(index, &options, format)
+                .export(index, options, &analysis)
                 .map_err(PluginError::Unsupported)?;
             let text = set_job_number(text, job_number.trim())?;
-            let name = format!("{}.nc1", options.part_mark);
             files::write_file("nc1", &name, text.as_bytes())?;
             result["output"] = json!(name);
         }

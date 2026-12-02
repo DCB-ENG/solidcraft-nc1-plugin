@@ -7,7 +7,6 @@
     "thickness_mm": 8,
     "quantity": 1,
     "grade": "TEST_ONLY",
-    "mode": "strict",
     "orientation_confirmed": true,
     "part_mark": "REJECT"
   },

@@ -2,5 +2,7 @@
   {"name":"memory","export":"memory","root":true},
   {"name":"entry","export":"craft:plugin/entry@0.2.0#execute","root":true},
   {"name":"post","export":"cabi_post_craft:plugin/entry@0.2.0#execute","root":true},
+  {"name":"dialog","export":"craft:plugin/dialog-provider@0.2.0#update-fields","root":true},
+  {"name":"dialog-post","export":"cabi_post_craft:plugin/dialog-provider@0.2.0#update-fields","root":true},
   {"name":"alloc","export":"cabi_realloc","root":true}
 ]

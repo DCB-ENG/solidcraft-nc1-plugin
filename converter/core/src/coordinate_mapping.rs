@@ -111,6 +111,12 @@ pub(crate) fn standard(mut a: Analysis) -> Result<Analysis> {
     }
     a.verification.push_str(" DSTV 7 coordinate frame: one right-handed piece X/Y/Z frame; V/H use piece Y, O/U use piece Z. Preview camera movement does not change these coordinates.");
     a.coordinate_system = Some(frame);
+    if angle_mitres::is_angle_mitre(&a) {
+        let angles = angle_mitres::angles(&a)?;
+        if let Some(info) = a.mitres.as_mut() {
+            info.angles_deg = angles;
+        }
+    }
     Ok(a)
 }
 
@@ -126,6 +132,15 @@ pub(crate) fn write_tube_with_angles(
     o: &ExportOptions,
     angles: [f64; 4],
     bevels: &tube_profiles::TubeBevels,
+) -> Result<String> {
+    write_with_edge_bevels(a, o, angles, bevels)
+}
+
+pub(super) fn write_with_edge_bevels(
+    a: &Analysis,
+    o: &ExportOptions,
+    angles: [f64; 4],
+    bevels: &[[[f64; 2]; 5]],
 ) -> Result<String> {
     standard_rows(a, &writer::write_with_angles(a, o, angles, Some(bevels))?)
 }

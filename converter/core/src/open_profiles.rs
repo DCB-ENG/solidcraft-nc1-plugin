@@ -38,6 +38,7 @@ fn occupies_corner(
     heel_z: f64,
     sy: f64,
     sz: f64,
+    cap_planes: &[Plane],
 ) -> Result<bool> {
     let edges: Vec<_> =
         mesh.edge_faces.iter().enumerate().filter_map(|(e, fs)| fs.contains(&(face as u32)).then_some(e)).collect();
@@ -48,13 +49,21 @@ fn occupies_corner(
     let radial_b = (vertex + v * radius - center) / radius;
     let allowance = EPS + mitre_geometry::projection_error(body.size());
     let mut spans = 0;
-    for (edge, projected) in edges.iter().zip(body.planar_edges(&Plane::YZ, &edges)) {
-        if let Some(segments) = projected {
+    let section_plane = Plane::YZ;
+    for edge in edges {
+        let projection = std::iter::once(&section_plane)
+            .chain(cap_planes)
+            .find_map(|plane| body.planar_edges(plane, &[edge]).into_iter().next().flatten().map(|segments| (plane, segments)));
+        if let Some((plane, segments)) = projection {
             for segment in segments {
-                if segment.start().dist(segment.end()) > allowance {
+                let to_section = |p| {
+                    let w = plane.to_world(p);
+                    Vec2::new((w.y - heel_y) * sy, (w.z - heel_z) * sz)
+                };
+                if to_section(segment.start()).dist(to_section(segment.end())) > allowance {
                     spans += 1;
                 }
-                let local = |p: Vec2| Vec2::new((p.x - heel_y) * sy, (p.y - heel_z) * sz) - center;
+                let local = |p| to_section(p) - center;
                 for controls in mitre_geometry::controls(segment, local)? {
                     for h in controls {
                         let q = Vec2::new(h[0] / h[2], h[1] / h[2]);
@@ -70,7 +79,7 @@ fn occupies_corner(
             // Each quarter-circle half-plane is axis-aligned in section space.
             for (plane, vertical) in [(Plane::XY, false), (Plane::XZ, true)] {
                 let projected = body
-                    .planar_edges(&plane, &[*edge])
+                    .planar_edges(&plane, &[edge])
                     .into_iter()
                     .next()
                     .flatten()
@@ -203,6 +212,49 @@ pub(super) fn analyze(
     zp: &[f64],
     cylinders: &[(usize, usize)],
 ) -> Result<Analysis> {
+    analyze_inner(body, name, orientation, xp, yp, zp, cylinders, None)
+}
+
+pub(super) fn analyze_angle_mitre(
+    body: &Body,
+    name: &str,
+    orientation: Orientation,
+    detected: &mitre_geometry::Detected,
+    tolerance: f64,
+) -> Result<Analysis> {
+    let ends = detected.ends;
+    if !detected.aliases.is_empty()
+        || ends.iter().any(|e| e.dx_dy != 0.0 && e.dx_dz != 0.0)
+        || detected.cylinders.iter().any(|&(_, axis)| axis != 0)
+    {
+        return Err("Angle mitre preview requires single-axis planar ends and no additional machining.".into());
+    }
+    let corners = [detected.yp[0], detected.yp[2]]
+        .into_iter()
+        .flat_map(|y| [detected.zp[0], detected.zp[2]].into_iter().map(move |z| (y, z)));
+    let mut x0 = f64::INFINITY;
+    let mut x1 = f64::NEG_INFINITY;
+    for (y, z) in corners {
+        let (start, end) = (ends[0].x(y, z), ends[1].x(y, z));
+        if end - start <= mitre_geometry::TOL {
+            return Err("Angle mitre planes cross or leave insufficient stock length.".into());
+        }
+        x0 = x0.min(start);
+        x1 = x1.max(end);
+    }
+    analyze_inner(body, name, orientation, &[x0, x1], &detected.yp, &detected.zp, &detected.cylinders, Some((ends, tolerance)))
+}
+
+fn analyze_inner(
+    body: &Body,
+    name: &str,
+    orientation: Orientation,
+    xp: &[f64],
+    yp: &[f64],
+    zp: &[f64],
+    cylinders: &[(usize, usize)],
+    mitre: Option<([EndPlane; 2], f64)>,
+) -> Result<Analysis> {
     let _timing = check_timing::stage("open_profile.analyze");
     if xp.len() < 2 || (zp.len() == 4 && xp.len() != 2) {
         return Err(format!(
@@ -247,6 +299,10 @@ pub(super) fn analyze(
     }
     let vertices = vertices(family, w, h, tf, tw)?;
     let mesh = body.tessellate(0.02).map_err(err)?;
+    let cap_planes = match mitre {
+        Some((ends, _)) => vec![ends[0].plane()?, ends[1].plane()?],
+        None => Vec::new(),
+    };
     let mut radii = vec![0.0; vertices.len()];
     let mut transverse = Vec::new();
     for (face, axis) in cylinders {
@@ -267,7 +323,8 @@ pub(super) fn analyze(
             let mut bounded = Vec::new();
             for i in candidates {
                 let (u, v) = directions(&vertices, i)?;
-                if occupies_corner(body, &mesh, *face, vertices[i], u, v, center, c.radius, heel_y, heel_z, sy, sz)? {
+                if occupies_corner(body, &mesh, *face, vertices[i], u, v, center, c.radius, heel_y, heel_z, sy, sz, &cap_planes)?
+                {
                     bounded.push(i);
                 }
             }
@@ -294,7 +351,21 @@ pub(super) fn analyze(
         return Err("Open-profile toe radii differ; nonstandard stock refused.".into());
     }
     let outline = rounded(&vertices, &radii)?;
-    let mut rebuilt = make_oriented_stock(family, w, h, tf, tw, &radii, l, Vec3::new(x0, heel_y, heel_z), sy, sz)?;
+    let mitres = if let Some((ends, tolerance)) = mitre {
+        let loft_outline = if sy * sz < 0.0 { outline.reversed() } else { outline.clone() };
+        let rebuilt = mitre_geometry::loft_outline(&loft_outline, ends, |p| (heel_y + sy * p.x, heel_z + sz * p.y))?;
+        verify::equivalent_mitre_with_tolerance(body, &rebuilt, tolerance)?;
+        let mut info = MitreInfo::new(ends, Vec3::new(x0, yl, zl), w, h);
+        info.comparison_mm = tolerance;
+        Some(info)
+    } else {
+        None
+    };
+    let mut rebuilt = if mitres.is_some() {
+        None
+    } else {
+        Some(make_oriented_stock(family, w, h, tf, tw, &radii, l, Vec3::new(x0, heel_y, heel_z), sy, sz)?)
+    };
     let mut drills: Vec<Drill> = Vec::new();
     let mut slots: Vec<super::angle_slots::EdgeSlot> = Vec::new();
     for (c, axis) in transverse {
@@ -462,14 +533,17 @@ pub(super) fn analyze(
             }
             chunks = next;
         }
-        rebuilt = chunks.pop().ok_or("No reconstruction chunks.")?;
+        rebuilt = chunks.pop();
     }
     for d in &drills {
-        rebuilt = kernel::boolean(&rebuilt, &d.tool, kernel::BoolOp::Cut)
-            .map_err(err)?
-            .ok_or("A drill removed the full open profile.")?;
+        let stock = rebuilt.as_ref().ok_or("Drills require supported open-profile stock.")?;
+        rebuilt = Some(
+            kernel::boolean(stock, &d.tool, kernel::BoolOp::Cut).map_err(err)?.ok_or("A drill removed the full open profile.")?,
+        );
     }
-    super::verify::equivalent(body, &rebuilt)?;
+    if let Some(rebuilt) = rebuilt {
+        super::verify::equivalent(body, &rebuilt)?;
+    }
     let mid = (x0 + x1) / 2.0;
     let mut guides = vec![FaceGuide {
         face: 'v',
@@ -516,7 +590,7 @@ pub(super) fn analyze(
         coordinate_system: None,
         source_frame: None,
         tube_end_profiles: None,
-        mitres: None,
+        mitres,
         source_name: name.into(),
         orientation,
         family: family.into(),
@@ -539,15 +613,21 @@ pub(super) fn analyze(
         ak_contours: super::angle_slots::contours(&slots, l, h, w),
         edge_slots: slots,
         end_copes: vec![],
-        verification: format!(
-            "Every current analytic surface and full trim boundary matched reconstructed {family} stock, drills and edge-slot contours, including all rounded corners. Comparison 0.002 mm; curve bound {:.6} mm. {}",
-            body.size() * 1e-6,
-            if family == "PFC" {
-                "V is the inside web; O/U are the flanges."
-            } else {
-                "V is the vertical leg; U cut X = length minus model X, with mirrored arc signs."
-            }
-        ),
+        verification: if let Some((_, tolerance)) = mitre {
+            format!(
+                "Current analytic angle stock and both planar trim boundaries matched reconstructed geometry within {tolerance:.3} mm."
+            )
+        } else {
+            format!(
+                "Every current analytic surface and full trim boundary matched reconstructed {family} stock, drills and edge-slot contours, including all rounded corners. Comparison 0.002 mm; curve bound {:.6} mm. {}",
+                body.size() * 1e-6,
+                if family == "PFC" {
+                    "V is the inside web; O/U are the flanges."
+                } else {
+                    "V is the vertical leg; U cut X = length minus model X, with mirrored arc signs."
+                }
+            )
+        },
         working_faces: guides,
     })
 }

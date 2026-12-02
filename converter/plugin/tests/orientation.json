@@ -4,7 +4,6 @@
     "file": "drilled_rhs.step",
     "quantity": 1,
     "grade": "TEST_ONLY",
-    "mode": "strict",
     "orientation_confirmed": false,
     "part_mark": "REJECT"
   },

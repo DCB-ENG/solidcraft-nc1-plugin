@@ -91,6 +91,16 @@ namespace SolidCraftNc1Browse {
             if (!Regex.IsMatch(token,"\\A[a-fA-F0-9]{32,4096}\\z")) throw new Exception("The SolidCraft connection token is invalid.");
             return new Endpoint { Port=port,Token=token };
         }
+        internal static bool SupportsBrowse(string version) {
+            if (String.IsNullOrEmpty(version)) return false;
+            int suffix = version.IndexOfAny(new[] { '-', '+' });
+            string core = suffix < 0 ? version : version.Substring(0, suffix);
+            Version parsed;
+            if (!Version.TryParse(core, out parsed)) return false;
+            var minimum = new Version(0, 3, 3);
+            bool prerelease = suffix >= 0 && version[suffix] == '-';
+            return parsed > minimum || (parsed == minimum && !prerelease);
+        }
         public static void CheckPlugin(Endpoint endpoint) {
             var inventory=Send(endpoint.Port,endpoint.Token,"engine.execute",Map("command","plugin.list","params",Map())) as Dictionary<string,object>;
             if (inventory!=null && inventory.ContainsKey("plugins")) {
@@ -98,7 +108,9 @@ namespace SolidCraftNc1Browse {
                     var plugin=item as Dictionary<string,object>;
                     if (plugin==null || !plugin.ContainsKey("manifest")) continue;
                     var manifest=plugin["manifest"] as Dictionary<string,object>;
-                    if (manifest!=null && Object.Equals(manifest["id"],"solidcraft-dstv") && new Version((string)manifest["version"])>=new Version("0.3.3")) return;
+                    object version;
+                    if (manifest!=null && Object.Equals(manifest["id"],"solidcraft-dstv")
+                        && manifest.TryGetValue("version", out version) && SupportsBrowse(version as string)) return;
                 }
             }
             throw new Exception("Install Steel NC1 Converter v0.3.3 or newer before browsing for an NC1 file.");

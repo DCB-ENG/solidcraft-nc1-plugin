@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
+mod angle_mitres;
 mod angle_slots;
 pub mod assembly;
 mod check_timing;
@@ -501,6 +502,10 @@ impl Conversion {
     fn write_verified(&self, current: &Analysis, options: &ExportOptions, features: &marking::ExportFeatures) -> Result<String> {
         if current.section_cuts.is_some() {
             let text = section_cuts::write(&self.body, current, options)?;
+            return marking::append(text, &self.body, &current.working_faces, &features.markings);
+        }
+        if angle_mitres::is_angle_mitre(current) {
+            let text = angle_mitres::write(current, options)?;
             return marking::append(text, &self.body, &current.working_faces, &features.markings);
         }
         let text = if current.tube_end_profiles.is_some() {

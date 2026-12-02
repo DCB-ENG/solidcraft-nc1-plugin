@@ -69,6 +69,9 @@ fn prepared_arc_row(family: &str, face: char, x: f64, y: f64, first: bool, radiu
     )
 }
 pub(super) fn write(a: &Analysis, o: &ExportOptions) -> Result<String> {
+    if angle_mitres::is_angle_mitre(a) {
+        return Err("Use the verified angle mitre preview for this member.".into());
+    }
     write_with_angles(a, o, a.mitres.as_ref().map_or([0.0; 4], |m| m.angles_deg), None)
 }
 
@@ -76,7 +79,7 @@ pub(super) fn write_with_angles(
     a: &Analysis,
     o: &ExportOptions,
     cuts: [f64; 4],
-    tube_bevels: Option<&tube_profiles::TubeBevels>,
+    edge_bevels: Option<&[[[f64; 2]; 5]]>,
 ) -> Result<String> {
     if a.tube_end_profiles.is_some() && !matches!(o.mode, Mode::Procam) {
         return Err("These RHS/SHS junction cuts require the confirmed ProCAM four-face contract. Strict M output cannot discard the non-V external cuts.".into());
@@ -184,7 +187,7 @@ pub(super) fn write_with_angles(
         lines.push("**TUBE-EXTERIOR-PROFILE-TOLERANCE-MM=0.250".into());
         lines.push("**END-WALL-BEVEL-ANGLES-NOT-ENCODED".into());
     }
-    let faces: Vec<(char, f64)> = if a.mitres.is_some() {
+    let faces: Vec<(char, f64)> = if a.mitres.is_some() && a.family == "I" {
         vec![]
     } else if matches!(a.family.as_str(), "PFC" | "I") {
         vec![('v', a.height_mm), ('o', a.width_mm), ('u', a.width_mm)]
@@ -207,11 +210,9 @@ pub(super) fn write_with_angles(
                 r = (0..n).map(|i| -r[(n - 1 - i) % n]).chain(std::iter::once(0.0)).collect();
             }
             for (i, p) in p.iter().enumerate() {
-                let prep = match tube_bevels {
+                let prep = match edge_bevels {
                     None => [0.0; 2],
-                    Some(bevels) => {
-                        *bevels.get(face_index).and_then(|rows| rows.get(i)).ok_or("Missing tube AK edge preparation.")?
-                    }
+                    Some(bevels) => *bevels.get(face_index).and_then(|rows| rows.get(i)).ok_or("Missing AK edge preparation.")?,
                 };
                 lines.push(prepared_arc_row(&a.family, face, p[0], p[1], i == 0, r[i], prep));
             }

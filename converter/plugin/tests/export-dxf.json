@@ -7,7 +7,6 @@
     "thickness_mm": 8,
     "quantity": 1,
     "grade": "TEST_ONLY",
-    "mode": "procam",
     "orientation_confirmed": true,
     "part_mark": "PL-01"
   },
